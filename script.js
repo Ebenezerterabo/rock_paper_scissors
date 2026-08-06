@@ -1,5 +1,7 @@
 
 // Pseudocode
+const WINNING_SCORE = 5;
+let isGameOver = false;
 let humanScore = 0;
 let computerScore = 0;
 
@@ -8,48 +10,87 @@ function getComputerChoice(){
     // 2. return randomly either rock, paper, or scissors
     const resultArray = ["rock", "paper", "scissors"];
     const index = Math.floor(Math.random() * resultArray.length);
-    return resultArray[index]
+    return resultArray[index];
 }
 
-//1. create a function called getHumanChoice
+// 1. create a function called getHumanChoice
 function getHumanChoice() {
-    const choice = prompt("rock, paper, or scissors?");
-    return choice.toLowerCase();
+    const buttons = document.querySelectorAll("button");
+    buttons.forEach(button => button.addEventListener("click", () => {
+        playRound(button.id, getComputerChoice());
+    }));
 }
 
-function playRound(humanChoice, computerChoice) {
+
+ const result = document.getElementById('result');
+ const getPlayerScore = document.getElementById('human-score');
+ const getComChoice = document.getElementById('computer-score');
+
+ // get the span id elements
+ const computer_score = document.getElementById('computer-score');
+ const human_score = document.getElementById('human-score');
+
+ function playRound(humanChoice, computerChoice) {
+
+    // Do nothing if the game is already over
+    if (isGameOver) return;
+
     if (humanChoice === computerChoice) {
-        console.log("tie");
+        result.textContent = "Tie";
     } else if (computerChoice === "rock" && humanChoice === "scissors") {
         computerScore++;
-        console.log("You lose! Rock beats Scissors");
+        computer_score.textContent = `${computerScore}`;
+        // result.textContent = "You lose! Rock beats Scissors";
     } else if (computerChoice === "paper" && humanChoice === "rock") {
         computerScore++;
-        console.log("You lose! Paper beats Rock");
+        computer_score.textContent = `${computerScore}`;
+        // result.textContent = "You lose! Paper beats Rock";
     } else if (computerChoice === "scissors" && humanChoice === "paper") {
         computerScore++;
-        console.log("You lose! Scissors beats Paper");
+        computer_score.textContent = `${computerScore}`;
+        // result.textContent = "You lose! Scissors beats Paper";
     } else {
         humanScore++;
+        human_score.textContent = `${humanScore}`;
+    }
+
+    checkGameOver();
+}
+
+function checkGameOver() {
+    if (humanScore === WINNING_SCORE) {
+        result.textContent = "You win the game!";
+        isGameOver = true;
+    } else if (computerScore === WINNING_SCORE) {
+        result.textContent = "You lose the game!";
+        isGameOver = true;
     }
 }
 
 
 function playGame() {
     
-    for (let i = 0; i < 5; i++) {
-        const computerSelection = getComputerChoice();
-        const humanSelection = getHumanChoice();
-        playRound(humanSelection, computerSelection);
-    }
+    // for (let i = 0; i < 5; i++) {
+    //     const computerSelection = getComputerChoice();
+    //     const humanSelection = getHumanChoice();
+    //     playRound(humanSelection, computerSelection);
+    // }
+            getHumanChoice();
         
-        if (humanScore > computerScore) {
-            console.log("You win!", humanScore, "to", computerScore);
-        } else if (humanScore < computerScore) {
-            console.log("You lose!", humanScore, "to", computerScore);
-        } else {
-            console.log("Tie!", humanScore, "to", computerScore);
-        }
+        
+        // if (humanScore > computerScore) {
+        //     getComChoice.textContent = `${computerScore}`;
+        //     getPlayerScore.textContent = `${humanScore}`
+
+        //     result.textContent = `You win! ${humanScore} to ${computerScore}`;
+        // } else if (humanScore < computerScore) {
+        //     const result = document.createElement("p");
+        //     result.textContent = `You lose! ${humanScore} to ${computerScore}`;
+        //     document.body.appendChild(result);
+        // } else {
+        //     const result = document.createElement("p");
+        //     result.textContent = `Tie ${humanScore} to ${computerScore}`
+        // }
 
 }
 
