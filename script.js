@@ -5,7 +5,7 @@ let computerScore = 0;
 
 // 1. create a function called getComputerChoice
 function getComputerChoice(){
-    // 2. return radomly either rock, paper, or scissors
+    // 2. return randomly either rock, paper, or scissors
     const resultArray = ["rock", "paper", "scissors"];
     const index = Math.floor(Math.random() * resultArray.length);
     return resultArray[index]
